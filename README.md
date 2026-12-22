@@ -1,4 +1,4 @@
-# Mearon's portfolio
+# Mearon Daniel's portfolio
 
 A one-page portfolio with a section for each area of work, in plain HTML, CSS and JavaScript. There is no build step.
 
@@ -20,6 +20,7 @@ In the repository, open **Settings > Pages**, choose **Deploy from a branch**, t
 - Colors, type and layout: `styles.css`
 - Screenshots: `images/` (the apps are shown with sample data)
 
-- Patterns, bunting and conference table: drawn in `script.js`
+- Illustrations and section dividers: `art.js`
+- Pattern maker and switches: `script.js`
 
 Typefaces: Yeseva One and Familjen Grotesk, under the licenses in `fonts/`.
