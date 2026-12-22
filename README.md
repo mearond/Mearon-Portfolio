@@ -1,4 +1,4 @@
-# Mearon's portfolio
+# Mearon Daniel's portfolio
 
 A one-page portfolio with a section for each area of work, in plain HTML, CSS and JavaScript. There is no build step.
 
