@@ -20,6 +20,6 @@ In the repository, open **Settings > Pages**, choose **Deploy from a branch**, t
 - Colors, type and layout: `styles.css`
 - Screenshots: `images/` (the apps are shown with sample data)
 
-- Patterns, bunting and conference table: drawn in `script.js`
+- Animations, switches and the footer textile strip: `script.js`
 
 Typefaces: Yeseva One and Familjen Grotesk, under the licenses in `fonts/`.

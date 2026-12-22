@@ -13,10 +13,12 @@
 <link rel="preload" href="fonts/yeseva-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
+<div class="progress" aria-hidden="true"></div>
 <nav class="nav" aria-label="Main">
   <a class="logo" href="#top">Mearon Daniel</a>
   <div class="links">
@@ -32,7 +34,7 @@
 
 <header class="hero">
   <div class="hello">
-    <h1>Mearon Daniel</h1>
+    <h1><span>Mearon</span> <span>Daniel</span></h1>
     <p class="role">Web developer, graphic designer and digital marketer</p>
     <p>I design and build websites and apps, run social media and marketing for small businesses, and support events and offices behind the scenes.</p>
     <p class="actions"><a class="button" href="#web">See my work</a> <a href="#contact">Contact me</a></p>
@@ -86,16 +88,25 @@
 </header>
 
 <main id="main">
+<div class="cut" style="background:#2D0F2E;--h:110" aria-hidden="true"><svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path fill="#F2583E" opacity=".55" d="M0 52C240 120 420 0 720 40s460 70 720 8v62H0z"/><path fill="#B9A5F0" d="M0 72C260 118 460 18 760 60s450 52 680 4v46H0z"/><path fill="#FCFAFD" d="M0 90C280 122 480 44 780 80s440 34 660 0v40H0z"/></svg></div>
 
 <section id="web">
-  <div class="wrap opening">
-    <h2>Web development</h2>
-    <p>Four projects, from a planning tool in two languages to a research dashboard. I also manage and improve existing websites.</p>
+  <div class="wrap opening index">
+    <div data-in="up">
+      <h2>Web development</h2>
+      <p>Websites and apps I've designed or built. Pick one to jump to it.</p>
+    </div>
+    <ul class="picks">
+      <li data-in="pop"><a href="#p-cadence" style="--c:#C5D8BD"><img src="images/cadence-dash-en.webp" width="1500" height="938" alt=""><b>Cadence</b><span>Event planning app</span></a></li>
+      <li data-in="pop" style="--d:.1s"><a href="#p-oddly" style="--c:#BFE3EA"><img class="tall" src="images/oddly-reports.webp" width="560" height="1149" alt=""><b>Oddly Curated</b><span>Shop and orders app</span></a></li>
+      <li data-in="pop" style="--d:.2s"><a href="#p-aqua" style="--c:#0E2F46;--i:#FCFAFD"><img src="images/aqua-home.webp" width="1500" height="938" alt=""><b>Aqua</b><span>Restaurant website</span></a></li>
+      <li data-in="pop" style="--d:.3s"><a href="#p-ecx" style="--c:#2B1E14;--i:#F3EAD9"><img src="images/ecx-1.webp" width="1500" height="938" alt=""><b>ECX Coffee</b><span>Research dashboard</span></a></li>
+    </ul>
   </div>
-
-  <article class="show cadence">
+<div class="cut" style="background:#FCFAFD;--h:100" aria-hidden="true"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path fill="#8FB08A" d="M0 100V66L1440 0v100z"/><path fill="#C5D8BD" d="M0 100V88L1440 26v74z"/></svg></div>
+  <article class="show cadence" id="p-cadence">
     <div class="wrap">
-      <div class="words">
+      <div class="words" data-in="right">
         <h3>Cadence</h3>
         <p>An event planning app for teams that run weddings, conferences and graduations. Each event keeps its timeline, budget, vendors, tasks and client approvals in one place.</p>
         <p>It works in English and Amharic, and shows dates in both the Gregorian and Ethiopian calendars.</p>
@@ -107,17 +118,18 @@
         </div>
       </div>
       <figure>
-        <img class="main" id="cadence" src="images/cadence-dash-en.webp" width="1500" height="938" alt="Cadence dashboard in English, with today's date in two calendars, events by status and a monthly calendar">
-        <img class="float a" src="images/cadence-timeline.webp" width="900" height="689" loading="lazy" alt="Timeline of a wedding day, from venue setup to dinner">
-        <img class="float b" src="images/cadence-budget.webp" width="1000" height="595" loading="lazy" alt="Budget for an event, comparing actual and estimated spending">
+        <img class="main tilt" data-in="up" id="cadence" src="images/cadence-dash-en.webp" width="1500" height="938" alt="Cadence dashboard in English, with today's date in two calendars, events by status and a monthly calendar">
+        <img class="float a" data-in="pop" style="--d:.35s" src="images/cadence-timeline.webp" width="900" height="689" loading="lazy" alt="Timeline of a wedding day, from venue setup to dinner">
+        <img class="float b" data-in="pop" style="--d:.55s" src="images/cadence-budget.webp" width="1000" height="595" loading="lazy" alt="Budget for an event, comparing actual and estimated spending">
         <figcaption>Shown with sample events.</figcaption>
       </figure>
     </div>
   </article>
 
-  <article class="show oddly">
+<div class="cut" style="background:#C5D8BD;--h:90" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#12382F" d="M0 0Q720 128 1440 0v90H0z"/><path fill="#BFE3EA" d="M0 20Q720 148 1440 20v70H0z"/></svg></div>
+  <article class="show oddly" id="p-oddly">
     <div class="wrap">
-      <div class="words">
+      <div class="words" data-in="up">
         <h3>Oddly Curated</h3>
         <p>A phone app that runs a small Addis Ababa shop selling through TikTok and Telegram. It tracks products, stock, orders, customers and money, and replaces a checklist in the Notes app.</p>
         <div>
@@ -127,41 +139,43 @@
         </div>
       </div>
       <figure>
-        <div class="phones">
-          <img src="images/oddly-dark-order-o4.webp" width="560" height="1149" loading="lazy" alt="A single order in the dark theme">
-          <img src="images/oddly-orders.webp" width="560" height="1149" loading="lazy" alt="Orders grouped by delivery day">
-          <img src="images/oddly-reports.webp" width="560" height="1149" loading="lazy" alt="Monthly sales report">
-          <img src="images/oddly-products.webp" width="560" height="1149" loading="lazy" alt="Product list with stock levels">
-          <img src="images/oddly-dark-reports.webp" width="560" height="1149" loading="lazy" alt="Sales report in the dark theme">
+        <div class="phones" tabindex="0" role="group" aria-label="App screens, scroll sideways on small screens">
+          <img data-in="rise" style="--d:0.24s" src="images/oddly-dark-order-o4.webp" width="560" height="1149" alt="A single order in the dark theme">
+          <img data-in="rise" style="--d:0.12s" src="images/oddly-orders.webp" width="560" height="1149" alt="Orders grouped by delivery day">
+          <img data-in="rise" style="--d:0.00s" src="images/oddly-reports.webp" width="560" height="1149" alt="Monthly sales report">
+          <img data-in="rise" style="--d:0.12s" src="images/oddly-products.webp" width="560" height="1149" alt="Product list with stock levels">
+          <img data-in="rise" style="--d:0.24s" src="images/oddly-dark-reports.webp" width="560" height="1149" alt="Sales report in the dark theme">
         </div>
         <figcaption>Shown with sample orders and prices.</figcaption>
       </figure>
     </div>
   </article>
 
-  <article class="show aqua">
+<div class="cut sea" style="background:#07303F" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#1C7285" d="M0 40q90-44 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0 180 0 180 0v60H0z"/></svg><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#071C2C" d="M0 58q90-40 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0 180 0 180 0v40H0z"/></svg></div>
+  <article class="show aqua" id="p-aqua">
     <div class="wrap">
-      <div class="words">
+      <div class="words" data-in="up">
         <h3>Aqua</h3>
         <p>A website design for a fine dining restaurant with an aquarium theme. It includes the public pages, a customer area for reservations, and an admin panel for the menu, orders and tables.</p>
         <p class="built">React, React Router</p>
         <p><a href="https://github.com/mearond/aqua-restaurant">Aqua on GitHub</a></p>
       </div>
       <figure>
-        <img src="images/aqua-arches.webp" width="1600" height="647" loading="lazy" alt="Aqua menu categories shown in tall arched photos">
-        <img src="images/aqua-home.webp" width="1500" height="938" loading="lazy" alt="Aqua home page with an aquarium-lined dining room">
-        <img src="images/aqua-admin.webp" width="1500" height="938" loading="lazy" alt="Aqua admin dashboard with reservations and table status">
+        <img data-in="wipe" src="images/aqua-dishes.webp" width="896" height="647" alt="Aqua menu categories shown in tall arched photos">
+        <img class="tilt" data-in="right" src="images/aqua-home.webp" width="1500" height="938" loading="lazy" alt="Aqua home page with an aquarium-lined dining room">
+        <img class="tilt" data-in="left" src="images/aqua-admin.webp" width="1500" height="938" loading="lazy" alt="Aqua admin dashboard with reservations and table status">
         <figcaption>A front-end concept with sample content.</figcaption>
       </figure>
     </div>
   </article>
 
-  <article class="show ecx">
+<div class="cut" style="background:#071C2C;--h:110" aria-hidden="true"><svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path fill="#D4A24C" d="M0 0l1440 56v54H0z"/><path fill="#4FBFA5" d="M0 22l1440 52v36H0z"/><path fill="#1D140D" d="M0 44l1440 48v18H0z"/></svg></div>
+  <article class="show ecx" id="p-ecx">
     <div class="wrap">
       <figure>
-        <img src="images/ecx-1.webp" width="1500" height="938" loading="lazy" alt="ECX Coffee dashboard in dark espresso brown with gold headings">
+        <img class="tilt" data-in="right" src="images/ecx-1.webp" width="1500" height="938" loading="lazy" alt="ECX Coffee dashboard in dark espresso brown with gold headings">
       </figure>
-      <div class="words">
+      <div class="words" data-in="left">
         <h3>ECX Coffee</h3>
         <p>A university team project that studies coffee prices on the Ethiopia Commodity Exchange and tests trading ideas on past data.</p>
         <p>I prepared the data and price features, and redesigned the dashboard in the colors of coffee, gold and coffee leaves.</p>
@@ -172,8 +186,9 @@
     </div>
   </article>
 
+<div class="cut drip" style="background:#FCFAFD" aria-hidden="true"><svg viewBox="0 0 1440 134" preserveAspectRatio="xMidYMin slice"><path fill="#1D140D" d="M0 0H1440V18V34a17.0 17.0 0 0 1-34 0V30a15.0 15.0 0 0 0-30 0V48a25.0 25.0 0 0 1-50 0V30a15.0 15.0 0 0 0-30 0V34a17.0 17.0 0 0 1-34 0V30a11.0 11.0 0 0 0-22 0V104a17.0 17.0 0 0 1-34 0V30a15.0 15.0 0 0 0-30 0V60a21.0 21.0 0 0 1-42 0V30a11.0 11.0 0 0 0-22 0V88a25.0 25.0 0 0 1-50 0V30a22.0 22.0 0 0 0-44 0V34a21.0 21.0 0 0 1-42 0V30a11.0 11.0 0 0 0-22 0V34a21.0 21.0 0 0 1-42 0V30a11.0 11.0 0 0 0-22 0V88a25.0 25.0 0 0 1-50 0V30a15.0 15.0 0 0 0-30 0V88a17.0 17.0 0 0 1-34 0V30a11.0 11.0 0 0 0-22 0V26a21.0 21.0 0 0 1-42 0V30a22.0 22.0 0 0 0-44 0V104a21.0 21.0 0 0 1-42 0V30a11.0 11.0 0 0 0-22 0V48a21.0 21.0 0 0 1-42 0V30a22.0 22.0 0 0 0-44 0V60a25.0 25.0 0 0 1-50 0V30a11.0 11.0 0 0 0-22 0V88a17.0 17.0 0 0 1-34 0V30a15.0 15.0 0 0 0-30 0V88a17.0 17.0 0 0 1-34 0V30a22.0 22.0 0 0 0-44 0V104a17.0 17.0 0 0 1-34 0V30a15.0 15.0 0 0 0-30 0V104a25.0 25.0 0 0 1-50 0V30a15.0 15.0 0 0 0-30 0V48a17.0 17.0 0 0 1-34 0V30a15.0 15.0 0 0 0-30 0V48a25.0 25.0 0 0 1-50 0V30a15.0 15.0 0 0 0-30 0V60a8.0 8.0 0 0 1-16 0V30V0z"/></svg></div>
   <div class="wrap manage">
-    <div>
+    <div data-in="right">
       <h3>Website management</h3>
       <p>I look after existing websites too, including sites for adult family homes and senior care businesses. That covers page updates, new content and design improvements in WordPress and Elementor.</p>
     </div>
@@ -181,49 +196,98 @@
   </div>
 </section>
 
-<section id="marketing" class="field">
-  <div class="wrap two">
-    <div>
-      <h2>Digital marketing</h2>
-      <p class="big">I plan, write and design content that helps small businesses look consistent and reach more customers online.</p>
-      <ul>
-        <li>Social media management</li>
-        <li>Content planning and creation</li>
-        <li>Copywriting</li>
-        <li>Brand positioning</li>
-        <li>Product marketing</li>
-        <li>Tracking results</li>
-      </ul>
+<div class="cut" style="background:#FCFAFD;--h:120" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#F7C9D4" d="M0 104C420 118 700 78 960 40S1300-6 1440 14v106H0z"/><path fill="#4B1D47" d="M0 114C460 124 760 100 1020 64s300-44 420-28v84H0z"/></svg></div>
+
+<section id="marketing">
+  <div class="wrap">
+    <div class="opening">
+      <h2 data-in="right">Digital marketing</h2>
+      <p data-in="left">I plan, write and design content for small businesses: social media, product posts, campaigns and brand identity.</p>
     </div>
-    <svg class="feed" viewBox="0 0 320 320" role="img" aria-label="Illustration of a social media grid with nine colorful posts">
-      <g transform="translate(0 0)"><rect width="100" height="100" fill="#2D0F2E"/><circle cx="50" cy="62" r="24" fill="none" stroke="#FFC53A" stroke-width="7"/><path d="M34 22h32l10 11-26 21-26-21z" fill="#B9A5F0"/><path d="M24 33h52M40 33l10 21 10-21" fill="none" stroke="#2D0F2E" stroke-width="2"/></g>
-      <g transform="translate(110 0)"><rect width="100" height="100" fill="#F7C9D4"/><path d="M0 100A50 50 0 0 1 100 100z" fill="#F2583E"/><circle cx="50" cy="34" r="16" fill="#FFC53A"/></g>
-      <g transform="translate(220 0)"><rect width="100" height="100" fill="#0D5C55"/><rect x="28" y="16" width="48" height="68" rx="4" fill="#F7C9D4"/><rect x="28" y="16" width="10" height="68" fill="#F2583E"/><path d="M57 66V46M57 46q-14-2-12-14 13 1 12 14zM57 52q12-2 11-13-11 1-11 13z" fill="#0D5C55" stroke="#0D5C55" stroke-width="2"/></g>
-      <g transform="translate(0 110)"><rect width="100" height="100" fill="#FCFAFD"/><path d="M50 80 22 53a17 17 0 0 1 28-19 17 17 0 0 1 28 19z" fill="#F2583E"/></g>
-      <g transform="translate(110 110)"><rect width="100" height="100" fill="#B9A5F0"/><path d="M41 50h18v34H41z" fill="#2D0F2E"/><path d="M43 50V30l14-12v32z" fill="#F2583E"/><rect x="38" y="60" width="24" height="26" fill="#FFC53A"/></g>
-      <g transform="translate(220 110)"><rect width="100" height="100" fill="#2D0F2E"/><path d="M0 0h50A50 50 0 0 1 0 50zM100 100H50a50 50 0 0 1 50-50z" fill="#F7C9D4"/><circle cx="50" cy="50" r="12" fill="#F2583E"/></g>
-      <g transform="translate(0 220)"><rect width="100" height="100" fill="#FFC53A"/><path d="M50 18 84 46v38H16V46z" fill="#FCFAFD"/><path d="M50 12 92 47l-6 7-36-30-36 30-6-7z" fill="#2D0F2E"/><path d="M50 76 36 62a8 8 0 0 1 14-9 8 8 0 0 1 14 9z" fill="#F2583E"/></g>
-      <g transform="translate(110 220)"><rect width="100" height="100" fill="#0D5C55"/><path d="M20 28h60v38H46L32 80V66H20z" fill="#FCFAFD"/><path d="M30 41h40M30 53h26" stroke="#0D5C55" stroke-width="5"/></g>
-      <g transform="translate(220 220)"><rect width="100" height="100" fill="#F7C9D4"/><path d="M26 42h48l6 44H20z" fill="#2D0F2E"/><path d="M37 50V36a13 13 0 0 1 26 0v14" fill="none" stroke="#F2583E" stroke-width="5"/></g>
-    </svg>
-  </div>
-  <div class="wrap brands">
-    <h3>Brands I've worked with</h3>
-    <p>Knotts Jewelry</p><p>Oddly Curated</p><p>ProspexCare</p>
+    <div class="cases">
+      <article class="case">
+        <div class="fan">
+          <img data-in="fan" style="--r:-9deg;--x:-46%" src="images/knotts-thread.webp" width="640" height="640" loading="lazy" alt="Product post for a stack of colorful thread bracelets, priced at 200 birr">
+          <img data-in="fan" style="--r:8deg;--x:46%;--d:.1s" src="images/knotts-beads.webp" width="640" height="640" loading="lazy" alt="Product post for a blue and white bead bracelet, priced at 50 birr">
+          <img class="mid" data-in="fan" style="--r:0deg;--x:0%;--d:.2s" src="images/knotts-charms.webp" width="316" height="522" loading="lazy" alt="Knotts Jewelry story with gold charms on book pages">
+        </div>
+        <h3>Knotts Jewelry</h3>
+        <p>Product posts and stories for an online shop selling handmade bracelets, charms and customizable jewelry.</p>
+      </article>
+      <article class="case">
+        <div class="brand">
+          <img class="banner" data-in="wipe" src="images/oddly-banner.webp" width="1100" height="165" alt="Oddly Curated channel banner in orange">
+          <img class="disc" data-in="spin" src="images/oddly-logo.webp" width="262" height="262" loading="lazy" alt="Oddly Curated logo, with a large turquoise C on an orange circle">
+          <img class="hats" data-in="pop" style="--d:.25s" src="images/oddly-hats.webp" width="700" height="448" loading="lazy" alt="Two knitted hats with the Oddly Curated logo">
+        </div>
+        <h3>Oddly Curated</h3>
+        <p>The logo, channel art and merchandise ideas for a brand that began with memes and video edits and now sells through TikTok and Telegram.</p>
+      </article>
+    </div>
+    <p class="also" data-in="up">I've also done marketing work for <b>ProspexCare</b>, and I manage social media and website content for adult family homes and senior care businesses.</p>
   </div>
 </section>
 
-<section id="design" class="field">
+<div class="cut" style="background:#4B1D47;--h:110" aria-hidden="true"><svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path fill="#F7C9D4" d="M0 0l1440 56v54H0z"/><path fill="#0D5C55" d="M0 22l1440 52v36H0z"/><path fill="#B9A5F0" d="M0 44l1440 48v18H0z"/></svg></div>
+
+<section id="design">
   <div class="wrap opening">
-    <h2>Graphic design</h2>
-    <p>I design brand visuals, social media graphics, marketing materials and app interfaces, using Figma, Canva and Adobe Creative Cloud.</p>
+    <h2 data-in="right">Graphic design</h2>
+    <p data-in="left">Brand identities, posters, social posts and photo edits, made with Figma, Canva and Adobe Creative Cloud.</p>
   </div>
-  <div class="wrap studio">
-    <figure class="maker">
-      <svg id="pattern" viewBox="0 0 600 400" role="img" aria-label="A geometric pattern of colored tiles"></svg>
-      <figcaption><button type="button" id="shuffle">Make a new pattern</button><span>Every tile is drawn in code, so each pattern is different.</span></figcaption>
+
+  <div class="wrap brands">
+    <article class="cup">
+      <div class="copy" data-in="up">
+        <h3>Cup Culture</h3>
+        <p>A brand concept for a cozy neighborhood coffee shop, from the logo to the sign, menu, cups and staff uniform.</p>
+        <div class="swatches" aria-hidden="true"><i style="background:#118163"></i><i style="background:#FCF9E6"></i><i style="background:#FFF3EA"></i><i style="background:#000"></i></div>
+      </div>
+      <div class="scene">
+        <img class="menu" data-in="up" src="images/cup-menu.webp" width="560" height="786" loading="lazy" alt="Cup Culture menu">
+        <img class="sign" data-in="swing" src="images/cup-sign.webp" width="595" height="489" loading="lazy" alt="Round Cup Culture shop sign">
+        <img class="tees" data-in="pop" style="--d:.2s" src="images/cup-tees.webp" width="666" height="547" loading="lazy" alt="Black staff T-shirts that say Fuel your day">
+        <img class="cups" data-in="pop" style="--d:.35s" src="images/cup-cups.webp" width="575" height="496" loading="lazy" alt="Brown and cream paper cups with the logo">
+        <img class="cap" data-in="pop" style="--d:.5s" src="images/cup-cap.webp" width="712" height="526" loading="lazy" alt="Black cap with the logo">
+      </div>
+    </article>
+
+    <article class="green">
+      <div class="copy" data-in="up">
+        <h3>Green Nest</h3>
+        <p>A brand concept for an eco-friendly home shop, with a leaf logo, a repeating pattern and packaging.</p>
+      </div>
+      <img class="mark" data-in="spin" src="images/green-logo.webp" width="301" height="302" loading="lazy" alt="Green Nest logo, a ring of three leaves">
+      <img class="pack" data-in="wipe" src="images/green-boxes.webp" width="900" height="599" alt="Green Nest gift boxes lined with the leaf pattern">
+      <img class="pack" data-in="wipe" style="--d:.15s" src="images/green-bags.webp" width="900" height="599" alt="Green Nest shopping bags in lilac and teal">
+    </article>
+  </div>
+
+  <div class="wrap posters">
+    <div data-in="right"><h3>Posters</h3><p>Events, food and music. Tap one to see it larger.</p></div>
+    <ul>
+      <li data-in="up" style="--d:0.00s"><button type="button" data-zoom="images/poster-meditate.webp"><img src="images/poster-meditate.webp" width="800" height="1133" loading="lazy" alt="Meditate poster, a sunset silhouette seen through vertical strips"></button></li>
+      <li data-in="up" style="--d:0.08s"><button type="button" data-zoom="images/poster-pulse.webp"><img src="images/poster-pulse.webp" width="800" height="1133" loading="lazy" alt="Pulse music festival poster with repeated outlined lettering"></button></li>
+      <li data-in="up" style="--d:0.16s"><button type="button" data-zoom="images/poster-jazz.webp"><img src="images/poster-jazz.webp" width="800" height="1133" loading="lazy" alt="Jazz Night poster with yellow trumpets on an indigo pattern"></button></li>
+      <li data-in="up" style="--d:0.24s"><button type="button" data-zoom="images/poster-specials.webp"><img src="images/poster-specials.webp" width="800" height="1133" loading="lazy" alt="Today's Specials food poster in orange and brown"></button></li>
+    </ul>
+  </div>
+
+  <div class="wrap lab">
+    <figure class="edit" data-in="up">
+      <div class="mix">
+        <img src="images/edit-sky.webp" width="400" height="267" loading="lazy" alt="Photo of a sunset sky"><img src="images/edit-burger.webp" width="400" height="239" loading="lazy" alt="Photo of a burger"><img src="images/edit-bikes.webp" width="500" height="285" loading="lazy" alt="Photo of motorbikes on a road">
+        <button class="result" type="button" data-zoom="images/poster-food.webp"><img src="images/poster-food.webp" width="800" height="1132" loading="lazy" alt="Finished Food Court poster with a burger, motorbikes and a sunset sky"></button>
+      </div>
+      <figcaption><b>Photo editing</b> Three separate photos combined into one poster.</figcaption>
     </figure>
-    <figure class="room" data-room="staged">
+    <figure class="shoe" data-in="up" style="--d:.1s">
+      <img id="shoe" src="images/shoe-green.webp" width="640" height="640" loading="lazy" alt="Sneaker post in green">
+      <figcaption><b>Social post in five colors</b>
+        <span class="dots" role="group" aria-label="Post color"><button type="button" data-shoe="green" aria-label="green" aria-pressed="true" style="background:#2C9C62"></button><button type="button" data-shoe="blue" aria-label="blue" aria-pressed="false" style="background:#34539B"></button><button type="button" data-shoe="pink" aria-label="pink" aria-pressed="false" style="background:#CF1BC9"></button><button type="button" data-shoe="red" aria-label="red" aria-pressed="false" style="background:#C1001F"></button><button type="button" data-shoe="brown" aria-label="brown" aria-pressed="false" style="background:#75635D"></button></span>
+        A practice piece, not made for Nike.</figcaption>
+    </figure>
+    <figure class="room" data-in="up" style="--d:.2s" data-room="staged">
       <svg viewBox="0 0 600 400" role="img" aria-label="Illustration of a living room, shown empty or furnished">
         <rect width="600" height="290" fill="#F7C9D4"/><rect y="290" width="600" height="110" fill="#D99A86"/><path d="M0 290h600v8H0z" fill="#FCFAFD"/>
         <rect x="60" y="50" width="130" height="150" fill="#FCFAFD"/><rect x="70" y="60" width="50" height="130" fill="#BFE0E4"/><rect x="130" y="60" width="50" height="130" fill="#BFE0E4"/>
@@ -245,28 +309,36 @@
   </div>
 </section>
 
-<section id="events" class="field">
-  <svg class="flags" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 6Q600 60 1200 6" fill="none" stroke="#F7C9D4" stroke-width="3"/><g id="bunting"></g></svg>
-  <div class="wrap two">
-    <svg class="table" viewBox="0 0 400 400" role="img" aria-label="Illustration of a round conference table seen from above, with twelve seats"><g id="seats"></g><circle cx="200" cy="200" r="128" fill="#FCFAFD"/><g id="places"></g><circle cx="200" cy="200" r="58" fill="#0D5C55"/><g id="flower"></g><circle cx="200" cy="200" r="11" fill="#FFC53A"/></svg>
-    <div>
+<div class="cut" style="background:#B9A5F0;--h:60" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#F7C9D4" d="M-60 60a60 54 0 0 1 120 0z"/><path fill="#F7C9D4" d="M60 60a60 54 0 0 1 120 0z"/><path fill="#F7C9D4" d="M180 60a60 54 0 0 1 120 0z"/><path fill="#F7C9D4" d="M300 60a60 54 0 0 1 120 0z"/><path fill="#F7C9D4" d="M420 60a60 54 0 0 1 120 0z"/><path fill="#F7C9D4" d="M540 60a60 54 0 0 1 120 0z"/><path fill="#F7C9D4" d="M660 60a60 54 0 0 1 120 0z"/><path fill="#F7C9D4" d="M780 60a60 54 0 0 1 120 0z"/><path fill="#F7C9D4" d="M900 60a60 54 0 0 1 120 0z"/><path fill="#F7C9D4" d="M1020 60a60 54 0 0 1 120 0z"/><path fill="#F7C9D4" d="M1140 60a60 54 0 0 1 120 0z"/><path fill="#F7C9D4" d="M1260 60a60 54 0 0 1 120 0z"/><path fill="#F7C9D4" d="M1380 60a60 54 0 0 1 120 0z"/><path fill="#0D5C55" d="M-60 62a60 36 0 0 1 120 0z"/><path fill="#0D5C55" d="M60 62a60 36 0 0 1 120 0z"/><path fill="#0D5C55" d="M180 62a60 36 0 0 1 120 0z"/><path fill="#0D5C55" d="M300 62a60 36 0 0 1 120 0z"/><path fill="#0D5C55" d="M420 62a60 36 0 0 1 120 0z"/><path fill="#0D5C55" d="M540 62a60 36 0 0 1 120 0z"/><path fill="#0D5C55" d="M660 62a60 36 0 0 1 120 0z"/><path fill="#0D5C55" d="M780 62a60 36 0 0 1 120 0z"/><path fill="#0D5C55" d="M900 62a60 36 0 0 1 120 0z"/><path fill="#0D5C55" d="M1020 62a60 36 0 0 1 120 0z"/><path fill="#0D5C55" d="M1140 62a60 36 0 0 1 120 0z"/><path fill="#0D5C55" d="M1260 62a60 36 0 0 1 120 0z"/><path fill="#0D5C55" d="M1380 62a60 36 0 0 1 120 0z"/></svg></div>
+
+<section id="events">
+  <div class="wrap halls">
+    <div data-in="right">
       <h2>Events and protocol</h2>
-      <p class="big">I help international events run smoothly, from planning and logistics to looking after visiting delegations.</p>
-      <ul>
-        <li>Event coordination</li>
-        <li>Delegation support</li>
-        <li>Protocol assistance</li>
-        <li>Logistics</li>
-        <li>Professional correspondence</li>
-        <li>Working across cultures</li>
-      </ul>
+      <p class="big">I've worked on high-level international meetings, helping with coordination, protocol, logistics and visiting delegations.</p>
+      <ul class="duties"><li>Event coordination</li><li>Protocol assistance</li><li>Delegation support</li><li>Logistics</li><li>Professional correspondence</li></ul>
     </div>
+    <svg class="table" data-in="spin" viewBox="0 0 400 400" role="img" aria-label="Illustration of a round conference table seen from above, with twelve seats"><g id="seats"></g><circle cx="200" cy="200" r="128" fill="#FCFAFD"/><g id="places"></g><circle cx="200" cy="200" r="58" fill="#0D5C55"/><g id="flower"></g><circle cx="200" cy="200" r="11" fill="#FFC53A"/></svg>
+  </div>
+  <div class="wrap">
+    <h3 data-in="up">Meetings I've worked on</h3>
+    <ul class="badges">
+      <li style="--c:#F7C9D4;--i:#2D0F2E;--d:0s"><button type="button"><b>African Union Summit</b><span>Heads of state and government</span></button></li>
+      <li style="--c:#FFC53A;--i:#2D0F2E;--d:0.1s"><button type="button"><b>Executive Council</b><span>African Union ministers</span></button></li>
+      <li style="--c:#B9A5F0;--i:#2D0F2E;--d:0.2s"><button type="button"><b>RC76</b><span>WHO Regional Committee for Africa, 76th session</span></button></li>
+      <li style="--c:#FCFAFD;--i:#0D5C55;--d:0.3s"><button type="button"><b>WHO meetings</b><span>World Health Organization</span></button></li>
+      <li style="--c:#F2583E;--i:#2D0F2E;--d:0.4s"><button type="button"><b>UNECA</b><span>UN Economic Commission for Africa</span></button></li>
+      <li style="--c:#C5D8BD;--i:#12382F;--d:0.5s"><button type="button"><b>APPS</b></button></li>
+      <li style="--c:#BFE3EA;--i:#07303F;--d:0.6s"><button type="button"><b>AJCF</b></button></li>
+    </ul>
+    <p class="more" data-in="up">And many more.</p>
   </div>
 </section>
 
-<section id="admin" class="field">
+<div class="cut" style="background:#0D5C55;--h:64" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path fill="#FFC53A" d="M0 64V40L30 16L60 40L90 4L120 40L150 16L180 40L210 4L240 40L270 16L300 40L330 4L360 40L390 16L420 40L450 4L480 40L510 16L540 40L570 4L600 40L630 16L660 40L690 4L720 40L750 16L780 40L810 4L840 40L870 16L900 40L930 4L960 40L990 16L1020 40L1050 4L1080 40L1110 16L1140 40L1170 4L1200 40L1230 16L1260 40L1290 4L1320 40L1350 16L1380 40L1410 4L1440 40V64z"/><path fill="#F7C9D4" d="M0 64V60L30 36L60 60L90 24L120 60L150 36L180 60L210 24L240 60L270 36L300 60L330 24L360 60L390 36L420 60L450 24L480 60L510 36L540 60L570 24L600 60L630 36L660 60L690 24L720 60L750 36L780 60L810 24L840 60L870 36L900 60L930 24L960 60L990 36L1020 60L1050 24L1080 60L1110 36L1140 60L1170 24L1200 60L1230 36L1260 60L1290 24L1320 60L1350 36L1380 60L1410 24L1440 60V64z"/></svg></div>
+<section id="admin" >
   <div class="wrap two">
-    <div>
+    <div data-in="right">
       <h2>Administrative support</h2>
       <p class="big">As a virtual assistant, I keep calendars, inboxes and files in order.</p>
       <ul>
@@ -279,7 +351,7 @@
       </ul>
       <p>I work in Google Workspace and Microsoft Office.</p>
     </div>
-    <svg class="week" viewBox="0 0 440 360" role="img" aria-label="Illustration of a week planner with an envelope">
+    <svg class="week" data-week viewBox="0 0 440 360" role="img" aria-label="Illustration of a week planner with an envelope">
       <rect x="10" y="20" width="400" height="290" rx="10" fill="#FCFAFD"/><path d="M10 30a10 10 0 0 1 10-10h380a10 10 0 0 1 10 10v34H10z" fill="#2D0F2E"/>
       <g fill="#F7C9D4" font-family="Familjen Grotesk,sans-serif" font-size="17" font-weight="600" text-anchor="middle"><text x="50" y="48">Mon</text><text x="130" y="48">Tue</text><text x="210" y="48">Wed</text><text x="290" y="48">Thu</text><text x="370" y="48">Fri</text></g>
       <path d="M90 64v246M170 64v246M250 64v246M330 64v246" stroke="#EBDDE6" stroke-width="2"/>
@@ -292,27 +364,36 @@
   </div>
 </section>
 
+<div class="cut" style="background:#F7C9D4;--h:100" aria-hidden="true"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path fill="#B9A5F0" d="M0 100Q720-86 1440 100z"/><path fill="#FCFAFD" d="M0 101Q720-46 1440 101z"/></svg></div>
+
 <section id="about">
-  <div class="wrap two">
-    <h2>About me</h2>
-    <div>
-      <p class="big">My background is in computer science, and I enjoy work that brings together technology, design and business.</p>
-      <p>Working on code, marketing and events has taught me to communicate clearly, stay organized and adapt when plans change. I value collaboration and keep adding to my skills; Python is the latest.</p>
-      <p>I'm open to opportunities in web development, digital marketing, graphic design and international professional environments.</p>
+  <div class="wrap">
+    <div class="intro">
+      <h2 data-in="right">About me</h2>
+      <div data-in="left">
+        <p class="big">I'm Mearon. One week I'm building an app or designing a logo, and another I'm working behind the scenes at an African Union summit.</p>
+        <p>I live in Addis Ababa, went to Gibson School Systems and studied computer science at HiLCoE. I like the mix: computer science trained me to solve problems, design is where I get to be creative, and event work has made me organized and quick to adapt.</p>
+      </div>
     </div>
+    <ol class="story">
+      <li data-in="up"><img src="images/oddly-logo.webp" width="262" height="262" loading="lazy" alt=""><h3>I stay with an idea</h3><p>Oddly Curated began as an account for memes and video edits, and I designed its logo. It's now a small shop, and I built the app that runs its orders.</p></li>
+      <li data-in="up" style="--d:.12s"><img class="cal" src="images/cadence-dash-am.webp" width="1500" height="938" loading="lazy" alt=""><h3>I build for home</h3><p>Cadence speaks Amharic as well as English and shows the Ethiopian calendar, because that's how people here plan their weddings and events.</p></li>
+      <li data-in="up" style="--d:.24s"><img src="images/cup-logo.webp" width="360" height="366" loading="lazy" alt=""><h3>I design for the practice</h3><p>Cup Culture and Green Nest aren't real companies. I made them up so I could work through a full brand from logo to packaging.</p></li>
+    </ol>
+    <p class="next" data-in="up">Next, I'd like work that uses more than one of these skills at once. If you have something like that, <a href="#contact">tell me about it</a>.</p>
   </div>
 </section>
 </main>
 
+<div class="cut" style="background:#FCFAFD;--h:110" aria-hidden="true"><svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path fill="#F7C9D4" opacity=".55" d="M0 52C240 120 420 0 720 40s460 70 720 8v62H0z"/><path fill="#0D5C55" d="M0 72C260 118 460 18 760 60s450 52 680 4v46H0z"/><path fill="#2D0F2E" d="M0 90C280 122 480 44 780 80s440 34 660 0v40H0z"/></svg></div>
 <footer id="contact">
   <div class="wrap">
-    <h2>Let's work together</h2>
-    <p>Email me about a project, a role or a question.</p>
-    <p><a class="mail" href="mailto:mearonabdissa@gmail.com">mearonabdissa@gmail.com</a></p>
-    <p><a href="https://github.com/mearond">github.com/mearond</a></p>
+    <div data-in="up"><h2>Let's work together</h2><p>Email me about a project, a role or a question.</p></div>
+    <div data-in="up" style="--d:.1s"><p><a class="mail" href="mailto:mearonabdissa@gmail.com">mearonabdissa@gmail.com</a></p><p><a href="https://github.com/mearond">github.com/mearond</a></p><p>Addis Ababa, Ethiopia</p></div>
   </div>
-  <svg id="strip" viewBox="0 0 1600 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <svg id="cloth" aria-hidden="true"></svg>
 </footer>
+<dialog id="zoom" aria-label="Poster"><button type="button">Close</button><img src="data:," alt=""></dialog>
 <script src="script.js"></script>
 </body>
 </html>
