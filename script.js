@@ -109,11 +109,15 @@ $('#seats').innerHTML = ring(12, (i) => `<rect x="174" y="14" width="52" height=
 $('#places').innerHTML = ring(12, (i) => `<rect x="188" y="82" width="24" height="32" fill="${C.petal}"/><rect x="188" y="82" width="24" height="7" fill="${[C.coral, C.sun, C.iris, C.leaf][i % 4]}"/>`);
 $('#flower').innerHTML = ring(8, (i) => `<ellipse cx="200" cy="172" rx="11" ry="20" fill="${i % 2 ? C.coral : C.petal}"/>`);
 
-// Footer: a narrow strip of African textile motifs. Kente blocks, tibeb diamonds and mudcloth marks.
-const kente = (x, a, b) => `<g transform="translate(${x})"><rect width="44" height="44" fill="${a}"/>${[4, 14, 24, 34].map((y) => `<rect y="${y}" width="44" height="6" fill="${b}"/>`).join('')}</g>`;
-const tibeb = (x, a, b, c) => `<g transform="translate(${x})"><rect width="66" height="44" fill="${a}"/><path d="M27 4h12v6h7v6h7v12h-7v6h-7v6H27v-6h-7v-6h-7V16h7v-6h7z" fill="${b}"/><path d="M29 16h8v4h4v4h-4v4h-8v-4h-4v-4h4z" fill="${c}"/></g>`;
-const mud = (x) => `<g transform="translate(${x})"><rect width="66" height="44" fill="#1A0A1B"/><path d="M5 38 19 8l14 30 14-30 14 30" fill="none" stroke="${C.paper}" stroke-width="3.500"/><path d="M19 24v12M47 24v12M33 6v12" stroke="${C.paper}" stroke-width="3.500"/></g>`;
-$('#cloth').innerHTML = `<defs><pattern id="cl" width="484" height="44" patternUnits="userSpaceOnUse">${kente(0, C.sun, C.leaf) + tibeb(44, C.berry || '#4B1D47', C.petal, C.coral) + mud(110) + kente(176, C.coral, C.plum) + tibeb(220, C.leaf, C.sun, C.plum) + mud(286) + kente(352, C.iris, C.plum) + tibeb(396, C.petal, C.plum, C.sun)}<rect x="462" width="22" height="44" fill="${C.coral}"/><path d="M473 6l8 16-8 16-8-16z" fill="${C.sun}"/></pattern></defs><rect width="100%" height="44" fill="url(#cl)"/>`;
+// Footer: a slim border in the style of African wax-print cloth, drawn only with curves.
+const petals = (n, x, y, r, rx, ry, fill) => Array.from({ length: n }, (_, i) => `<ellipse cx="${x}" cy="${y - r}" rx="${rx}" ry="${ry}" fill="${fill}" transform="rotate(${(i * 360) / n} ${x} ${y})"/>`).join('');
+const dots = (n, x, y, r, size, fill) => Array.from({ length: n }, (_, i) => { const a = (i * 2 * Math.PI) / n; return `<circle cx="${(x + r * Math.cos(a)).toFixed(2)}" cy="${(y + r * Math.sin(a)).toFixed(2)}" r="${size}" fill="${fill}"/>`; }).join('');
+const leaf = (x, y, turn, fill, vein) => `<g transform="translate(${x} ${y}) rotate(${turn})"><path d="M0 0C8-13 27-13 37 0 27 13 8 13 0 0Z" fill="${fill}"/><path d="M4 0H31" stroke="${vein}" stroke-width="1.6" stroke-linecap="round"/></g>`;
+const medallion = (x, a, b, c) => `<circle cx="${x}" cy="38" r="33" fill="${a}"/>${dots(22, x, 38, 29, 1.7, C.paper)}${petals(12, x, 38, 17, 4, 8.5, b)}<circle cx="${x}" cy="38" r="9.5" fill="${c}"/><circle cx="${x}" cy="38" r="5" fill="${C.paper}"/><circle cx="${x}" cy="38" r="2.4" fill="${a}"/>`;
+const shell = (x, y, fill) => `<ellipse cx="${x}" cy="${y}" rx="6.5" ry="9.5" fill="${fill}"/><path d="M${x} ${y - 6.5}Q${x - 2.6} ${y} ${x} ${y + 6.5}Q${x + 2.6} ${y} ${x} ${y - 6.5}Z" fill="${C.plum}"/>`;
+const vine = (x, a, b) => `<path d="M${x - 62} 38C${x - 40} 4 ${x - 22} 4 ${x} 38S${x + 40} 72 ${x + 62} 38" fill="none" stroke="${C.sun}" stroke-width="3"/>${leaf(x - 27, 17, 62, a, C.plum)}${leaf(x + 27, 59, -118, b, C.plum)}${shell(x - 34, 57, C.paper)}${shell(x + 34, 19, C.paper)}`;
+const cloth = `<symbol id="wax" viewBox="0 0 384 76" overflow="visible"><rect width="384.5" height="76" fill="#4B1D47"/>${vine(96, C.iris, C.coral)}${vine(288, C.petal, C.iris)}${medallion(0, C.leaf, C.sun, C.coral)}${medallion(192, C.coral, C.petal, C.plum)}${medallion(384, C.leaf, C.sun, C.coral)}</symbol>`;
+$('#cloth').innerHTML = cloth + Array.from({ length: 11 }, (_, i) => `<use href="#wax" x="${i * 384}" width="384" height="76"/>`).join('') + `<path d="M0 1.500H4300M0 74.500H4300" stroke="${C.sun}" stroke-width="3"/>`;
 
 // Mark the current section in the menu.
 const links = $$('.links a');
