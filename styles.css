@@ -291,14 +291,14 @@ h4{margin:.8rem 0 0;font:700 1.08rem/1.3 "Familjen Grotesk",sans-serif}
 .me{width:100%}
 .ledge{z-index:1;margin-top:calc(clamp(46px,7.6vw,143px)*-.72)}
 @media(prefers-reduced-motion:no-preference){.js [data-in=stand]{transform:translateY(5rem)}}
-.story{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3.5vw,3rem);margin-top:1.25rem}
-.story img{height:6rem;width:6rem;object-fit:cover;object-position:62% 30%;border-radius:50%;transition:transform .5s var(--ease)}
-.story li:nth-child(2) img{border-radius:8px;width:9rem}
-.story .bags{object-fit:contain;object-position:center;background:#fff;border:1px solid #d8cbdc;padding:.55rem}
-.story li:hover img{transform:rotate(-6deg) scale(1.06)}
-.story h3{font-size:1.35rem;margin-top:.9rem}
-.story p{margin-top:.35rem}
-.next{margin-top:2.25rem;font-size:1.15rem}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.75rem,4vw,3.5rem);margin-top:1.5rem}
+.pillars li{display:flex;flex-direction:column;align-items:flex-start}
+.pillars h3,.together h3{font-size:clamp(1.3rem,1.1rem + .6vw,1.6rem)}
+.pillars p{margin:.5rem 0 .8rem}
+.pillars a{margin-top:auto;font-weight:600}
+.together{margin-top:2.25rem;padding-top:1.75rem;border-top:1px solid #d8cbdc;display:grid;grid-template-columns:1fr 2.1fr;gap:.6rem clamp(1.75rem,4vw,3.5rem)}
+.together p{max-width:44rem}
+.pale{background:#E8F1E6}
 
 /* Footer */
 footer{background:var(--plum);color:var(--paper);padding-bottom:0}
@@ -368,7 +368,7 @@ footer p{margin-top:.5rem}
   .me{width:min(100%,19rem);justify-self:center}
   .hero{grid-template-columns:1fr;padding-block:2rem 1.25rem}
   .quilt{width:min(100%,30rem);margin-inline:auto}
-  .opening,.manage,.care,.cv,.cases,.halls,.two,.intro,footer .wrap{grid-template-columns:1fr}
+  .pillars,.together,.opening,.manage,.care,.cv,.cases,.halls,.two,.intro,footer .wrap{grid-template-columns:1fr}
   .oddly .words,.posters{grid-template-columns:1fr}
   .phones{justify-content:start;overflow-x:auto;scroll-snap-type:x mandatory;height:auto;clip-path:none;padding:0 1.15rem 4rem;scrollbar-width:none}
   .phones img{width:10.5rem;scroll-snap-align:center;--y:0!important}
@@ -376,10 +376,6 @@ footer p{margin-top:.5rem}
   .aqua img:first-child{grid-row:auto;grid-column:1/-1;height:auto}
   .posters ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-1.15rem;padding-inline:1.15rem;padding-block:.8rem;scrollbar-width:none}
   .posters li{flex:0 0 11.5rem;scroll-snap-align:center}
-  .story{grid-template-columns:1fr}
-  .story li{display:grid;grid-template-columns:5rem 1fr;gap:0 1.1rem}
-  .story img,.story li:nth-child(2) img{width:5rem;height:5rem;grid-row:1/3}
-  .story h3{margin-top:0}
   .table{width:15rem}
   .badges{grid-template-columns:1fr 1fr}
   .certs ul{grid-template-columns:1fr 1fr}
