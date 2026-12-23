@@ -79,7 +79,6 @@ const views = {
 };
 wire($('.cadence .switch'), ({ lang }) => { [shot.src, shot.alt] = views[lang]; });
 wire($('.room .switch'), ({ view }) => { $('.room').dataset.room = view; });
-wire($('.era'), ({ era }) => { $('.brand').dataset.era = era; });
 wire($('.dots'), ({ shoe }) => {
   const img = $('#shoe');
   img.src = `images/shoe-${shoe}.webp`;
@@ -110,36 +109,11 @@ $('#seats').innerHTML = ring(12, (i) => `<rect x="174" y="14" width="52" height=
 $('#places').innerHTML = ring(12, (i) => `<rect x="188" y="82" width="24" height="32" fill="${C.petal}"/><rect x="188" y="82" width="24" height="7" fill="${[C.coral, C.sun, C.iris, C.leaf][i % 4]}"/>`);
 $('#flower').innerHTML = ring(8, (i) => `<ellipse cx="200" cy="172" rx="11" ry="20" fill="${i % 2 ? C.coral : C.petal}"/>`);
 
-// Footer: African textile patterns carried along flowing bands. One wave is 720 wide and repeats.
-const W = 720, H = 115, berry = '#4B1D47';
-const curve = (x) => 11 * Math.sin((x * 2 * Math.PI) / W);
-const along = (y) => [-1, ...Array.from({ length: 41 }, (_, i) => i * 18), W + 1].map((x, i) => `${i ? 'L' : 'M'}${x} ${(y + curve(x)).toFixed(2)}`).join('');
-const band = (y, w, color) => `<path d="${along(y)}" fill="none" stroke="${color}" stroke-width="${w}"/>`;
-// Repeats a motif n times along a band, turned to follow the curve.
-const motif = (y, n, draw) => Array.from({ length: n }, (_, i) => {
-  const x = ((i + 0.5) * W) / n;
-  const turn = (Math.atan((11 * 2 * Math.PI) / W * Math.cos((x * 2 * Math.PI) / W)) * 180) / Math.PI;
-  return `<g transform="translate(${x.toFixed(2)} ${(y + curve(x)).toFixed(2)}) rotate(${turn.toFixed(2)})">${draw(i)}</g>`;
-}).join('');
-const gem = (w, h, c) => `<path d="M0 ${-h}Q${w * 0.28} ${-h * 0.28} ${w} 0Q${w * 0.28} ${h * 0.28} 0 ${h}Q${-w * 0.28} ${h * 0.28} ${-w} 0Q${-w * 0.28} ${-h * 0.28} 0 ${-h}Z" fill="${c}"/>`;
-const eye = (w, h, c) => `<path d="M${-w} 0Q0 ${-h * 1.9} ${w} 0Q0 ${h * 1.9} ${-w} 0Z" fill="${c}"/>`;
-const wax = [
-  band(16, 3, C.sun),
-  motif(24, 60, () => `<circle r="1.900" fill="${C.petal}"/>`),
-  band(38, 18, C.coral),
-  motif(38, 24, (i) => (i % 2 ? `<circle r="3.200" fill="${C.sun}"/>` : eye(12, 6.5, C.paper) + eye(7, 3.8, berry))),
-  band(49.5, 3, C.plum), band(63, 24, C.leaf),
-  motif(63, 20, () => `<path d="M-18 7Q-9 -15 0 7Q9 -15 18 7" fill="none" stroke="${C.sun}" stroke-width="2.600" stroke-linecap="round"/><path d="M-9 8.500Q-9 3 -9 2.500M9 8.500Q9 3 9 2.500" stroke="${C.petal}" stroke-width="3" stroke-linecap="round"/><circle cy="-5.500" r="2.200" fill="${C.paper}"/>`),
-  band(77, 4, C.sun), band(90, 22, C.iris),
-  motif(90, 18, (i) => (i % 2 ? gem(13, 9, C.plum) + `<circle r="2.200" fill="${C.sun}"/>` : `<circle r="8" fill="${C.plum}"/><circle r="5.400" fill="${C.petal}"/><circle r="2.700" fill="${C.coral}"/>`)),
-  band(102.5, 3, C.plum),
-].join('');
-const cloth = $('#cloth');
-cloth.setAttribute('preserveAspectRatio', 'xMinYMid slice');
-cloth.innerHTML = `<defs><g id="wax">${wax}</g></defs>` + Array.from({ length: 6 }, (_, i) => `<use href="#wax" x="${i * W}"/>`).join('');
-const fit = () => cloth.setAttribute('viewBox', `0 0 ${(cloth.clientWidth * H) / cloth.clientHeight} ${H}`);
-fit();
-addEventListener('resize', fit);
+// Footer: one quiet row of African textile motifs, in soft plum tones.
+const soft = '#8E6A90', gem = (x) => `<path d="M${x} 5Q${x + 2} 10 ${x + 8} 12Q${x + 2} 14 ${x} 19Q${x - 2} 14 ${x - 8} 12Q${x - 2} 10 ${x} 5Z" fill="${soft}"/>`;
+const arcs = (x) => `<path d="M${x - 9} 5Q${x - 1} 12 ${x - 9} 19M${x + 9} 5Q${x + 1} 12 ${x + 9} 19" fill="none" stroke="${soft}" stroke-width="1.600" stroke-linecap="round"/><circle cx="${x}" cy="12" r="2" fill="${C.petal}" opacity=".75"/>`;
+const dot = (x) => `<circle cx="${x}" cy="12" r="1.600" fill="${soft}"/>`;
+$('#cloth').innerHTML = `<defs><g id="wax">${gem(16)}${dot(32)}${dot(40)}${arcs(60)}${dot(80)}${dot(88)}</g></defs>` + Array.from({ length: 40 }, (_, i) => `<use href="#wax" x="${i * 104}"/>`).join('');
 
 // Mark the current section in the menu.
 const links = $$('.links a');
