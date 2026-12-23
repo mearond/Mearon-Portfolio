@@ -36,9 +36,11 @@ button{font:600 1rem/1.3 "Familjen Grotesk","Noto Sans Ethiopic",Kefa,Nyala,sans
 .cut{overflow:hidden;margin-block:-1px;position:relative;height:clamp(calc(var(--h)*.42px),calc(var(--h)*.0694vw),calc(var(--h)*1.3px))}
 .cut svg{position:absolute;inset:0;width:100%;height:calc(100% + 1px)}
 .sea{height:clamp(48px,6.5vw,104px);margin-top:calc(clamp(48px,6.5vw,104px)*-1);z-index:1}
-.sea svg{width:125%;max-width:none;animation:sea 9s ease-in-out infinite alternate}
-.sea svg+svg{animation-duration:6s;animation-direction:alternate-reverse}
-@keyframes sea{to{transform:translateX(-20%)}}
+.sea svg{width:200%;max-width:none;animation:sea 34s linear infinite}
+.sea svg:first-child{opacity:.5}
+.sea svg:nth-child(2){opacity:.75;animation-duration:26s;animation-direction:reverse}
+.sea svg:nth-child(3){animation-duration:42s}
+@keyframes sea{to{transform:translateX(-50%)}}
 
 /* Hero */
 .hero{background:var(--plum);color:var(--paper);display:grid;grid-template-columns:1fr minmax(0,min(46vw,42rem,calc(100svh - 5rem)));gap:clamp(1.5rem,4vw,4rem);width:100%;padding-inline:max(clamp(1.1rem,4vw,2.5rem),50vw - 35rem);padding-block:clamp(1.5rem,3vw,2.5rem) clamp(1rem,2vw,2rem);align-items:center}
@@ -120,7 +122,9 @@ figcaption{font-size:.97rem;margin-top:.8rem}
 .ecx{background:#1D140D;color:#F3EAD9}
 .ecx h3,.ecx .built{color:#E5B660}
 .ecx .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.ecx figure{position:relative}
 .ecx img{width:100%;border-radius:8px;border:1px solid #5b4327}
+.ecx .float{position:absolute;width:31%;right:-4%;bottom:0;box-shadow:0 14px 30px #0009}
 .manage{display:grid;grid-template-columns:1fr 1.25fr;gap:1.5rem 4rem;padding-block:1.5rem var(--pad);align-items:center}
 .manage div p{margin-top:.7rem}
 .wall{font:400 clamp(1.25rem,1rem + 1.1vw,1.85rem)/1.35 var(--display)}
@@ -139,10 +143,31 @@ figcaption{font-size:.97rem;margin-top:.8rem}
 .fan .mid{height:80%}
 .fan:hover img{transform:translateX(calc(var(--x)*1.28)) rotate(calc(var(--r)*.3))}
 .fan img:hover{z-index:2;transform:translateX(var(--x)) scale(1.12)!important}
+.brand>div{position:absolute;inset:0;transition:opacity .5s,transform .6s var(--ease)}
+.brand .now{background:linear-gradient(120deg,#0A4152,#0E6070)}
+.brand[data-era=now] .then{opacity:0;transform:translateX(-12%);pointer-events:none}
+.brand[data-era=then] .now{opacity:0;transform:translateX(12%);pointer-events:none}
+.brand .then{background:#5E2A59}
+.brand .card{position:absolute;left:6%;top:0;bottom:0;margin:auto 0;width:44%;aspect-ratio:1;background:#fff;border-radius:8px;display:grid;place-items:center;border-bottom:5px solid #D9A93A}
+.brand .card img{width:94%}
+.brand .ph{position:absolute;width:23%;left:54%;top:15%;border:4px solid #06303d;border-radius:14px}
+.brand .two{left:75%;top:30%}
 .brand .banner{width:100%;height:32%;object-fit:cover}
 .brand .disc{position:absolute;left:7%;top:17%;height:42%;width:auto;border-radius:50%;border:5px solid #5E2A59;box-sizing:content-box}
 .brand .hats{position:absolute;right:5%;bottom:5%;width:54%}
-.also{margin-top:2.25rem;padding-top:1.1rem;border-top:1px solid #ffffff40;max-width:none}
+.title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;margin-top:1.25rem}
+.title h3{margin:0}
+.era button{padding:.3rem .8rem}
+.era [aria-pressed=true]{background:var(--petal);color:var(--berry)}
+.care{margin-top:clamp(2rem,4vw,3rem);padding:clamp(1.25rem,3vw,2rem) clamp(1.25rem,3.5vw,2.75rem);background:#5E2A59;border-radius:8px;display:grid;grid-template-columns:1.1fr 1fr;gap:1.5rem 3rem;align-items:center}
+.care h3{color:var(--petal)}
+.care p{margin-top:.5rem}
+.care .note{color:var(--petal)}
+.care svg{width:100%}
+.care g{transition:transform .5s var(--ease)}
+.care:hover .site{transform:translateY(-5px)}
+.care:hover .cards{transform:translateY(7px)}
+.care:hover .fold{transform:translateY(-9px)}
 
 /* Graphic design */
 #design{background:var(--iris);padding-bottom:var(--pad)}
@@ -239,6 +264,7 @@ figcaption{font-size:.97rem;margin-top:.8rem}
 .story{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3.5vw,3rem);margin-top:2.75rem}
 .story img{height:6rem;width:6rem;object-fit:cover;object-position:62% 30%;border-radius:50%;transition:transform .5s var(--ease)}
 .story li:nth-child(2) img{border-radius:8px;width:9rem}
+.story .bags{object-fit:contain;object-position:center;background:#fff;border:1px solid #d8cbdc;padding:.55rem}
 .story li:hover img{transform:rotate(-6deg) scale(1.06)}
 .story h3{font-size:1.35rem;margin-top:.9rem}
 .story p{margin-top:.35rem}
@@ -250,7 +276,7 @@ footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:1.25rem 3rem;align
 footer h2{color:var(--petal);font-size:clamp(1.8rem,1.3rem + 2vw,2.8rem)}
 footer p{margin-top:.5rem}
 .mail{font:400 clamp(1.15rem,.9rem + 1.1vw,1.6rem)/1.3 var(--display)}
-#cloth{width:100%;height:clamp(76px,6.5vw,96px)}
+#cloth{width:100%;height:clamp(92px,8vw,120px)}
 
 /* Entrances: only when scripts run, and never for people who prefer less motion */
 @media(prefers-reduced-motion:no-preference){
@@ -309,7 +335,7 @@ footer p{margin-top:.5rem}
 @media(max-width:720px){
   .hero{grid-template-columns:1fr;padding-block:2rem 1.25rem}
   .quilt{width:min(100%,30rem);margin-inline:auto}
-  .opening,.manage,.cases,.halls,.two,.intro,footer .wrap{grid-template-columns:1fr}
+  .opening,.manage,.care,.cases,.halls,.two,.intro,footer .wrap{grid-template-columns:1fr}
   .oddly .words,.posters{grid-template-columns:1fr}
   .phones{justify-content:start;overflow-x:auto;scroll-snap-type:x mandatory;height:auto;clip-path:none;padding:0 1.15rem 4rem;scrollbar-width:none}
   .phones img{width:10.5rem;scroll-snap-align:center;--y:0!important}
