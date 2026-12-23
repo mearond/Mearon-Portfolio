@@ -86,6 +86,14 @@ wire($('.dots'), ({ shoe }) => {
   if (!calm) img.animate([{ transform: 'scale(.94)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 350, easing: 'ease-out' });
 });
 
+// About: each explanation lights up the matching overlap in the diagram.
+const venn = $('.venn');
+$$('[data-pair]').forEach((li) => {
+  const show = () => { venn.dataset.on = li.dataset.pair; };
+  li.addEventListener('pointerenter', show);
+  li.addEventListener('click', show);
+});
+
 // Posters open larger.
 const zoom = $('#zoom');
 $$('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
