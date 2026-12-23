@@ -111,7 +111,7 @@ $('#places').innerHTML = ring(12, (i) => `<rect x="188" y="82" width="24" height
 $('#flower').innerHTML = ring(8, (i) => `<ellipse cx="200" cy="172" rx="11" ry="20" fill="${i % 2 ? C.coral : C.petal}"/>`);
 
 // Footer: African textile patterns carried along flowing bands. One wave is 720 wide and repeats.
-const W = 720, H = 120, night = '#1A0A1B', berry = '#4B1D47';
+const W = 720, H = 115, berry = '#4B1D47';
 const curve = (x) => 11 * Math.sin((x * 2 * Math.PI) / W);
 const along = (y) => [-1, ...Array.from({ length: 41 }, (_, i) => i * 18), W + 1].map((x, i) => `${i ? 'L' : 'M'}${x} ${(y + curve(x)).toFixed(2)}`).join('');
 const band = (y, w, color) => `<path d="${along(y)}" fill="none" stroke="${color}" stroke-width="${w}"/>`;
@@ -132,8 +132,7 @@ const wax = [
   motif(63, 20, () => `<path d="M-18 7Q-9 -15 0 7Q9 -15 18 7" fill="none" stroke="${C.sun}" stroke-width="2.600" stroke-linecap="round"/><path d="M-9 8.500Q-9 3 -9 2.500M9 8.500Q9 3 9 2.500" stroke="${C.petal}" stroke-width="3" stroke-linecap="round"/><circle cy="-5.500" r="2.200" fill="${C.paper}"/>`),
   band(77, 4, C.sun), band(90, 22, C.iris),
   motif(90, 18, (i) => (i % 2 ? gem(13, 9, C.plum) + `<circle r="2.200" fill="${C.sun}"/>` : `<circle r="8" fill="${C.plum}"/><circle r="5.400" fill="${C.petal}"/><circle r="2.700" fill="${C.coral}"/>`)),
-  band(102.5, 3, C.plum), band(122, 36, night),
-  motif(112, 30, () => `<path d="M-7 -3.500Q0 6 7 -3.500" fill="none" stroke="${C.paper}" stroke-width="2.200" stroke-linecap="round"/><circle cy="-4" r="1.500" fill="${C.sun}"/>`),
+  band(102.5, 3, C.plum),
 ].join('');
 const cloth = $('#cloth');
 cloth.setAttribute('preserveAspectRatio', 'xMinYMid slice');
