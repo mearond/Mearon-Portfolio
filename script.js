@@ -109,11 +109,9 @@ $('#seats').innerHTML = ring(12, (i) => `<rect x="174" y="14" width="52" height=
 $('#places').innerHTML = ring(12, (i) => `<rect x="188" y="82" width="24" height="32" fill="${C.petal}"/><rect x="188" y="82" width="24" height="7" fill="${[C.coral, C.sun, C.iris, C.leaf][i % 4]}"/>`);
 $('#flower').innerHTML = ring(8, (i) => `<ellipse cx="200" cy="172" rx="11" ry="20" fill="${i % 2 ? C.coral : C.petal}"/>`);
 
-// Footer: one quiet row of African textile motifs, in soft plum tones.
-const soft = '#8E6A90', gem = (x) => `<path d="M${x} 5Q${x + 2} 10 ${x + 8} 12Q${x + 2} 14 ${x} 19Q${x - 2} 14 ${x - 8} 12Q${x - 2} 10 ${x} 5Z" fill="${soft}"/>`;
-const arcs = (x) => `<path d="M${x - 9} 5Q${x - 1} 12 ${x - 9} 19M${x + 9} 5Q${x + 1} 12 ${x + 9} 19" fill="none" stroke="${soft}" stroke-width="1.600" stroke-linecap="round"/><circle cx="${x}" cy="12" r="2" fill="${C.petal}" opacity=".75"/>`;
-const dot = (x) => `<circle cx="${x}" cy="12" r="1.600" fill="${soft}"/>`;
-$('#cloth').innerHTML = `<defs><g id="wax">${gem(16)}${dot(32)}${dot(40)}${arcs(60)}${dot(80)}${dot(88)}</g></defs>` + Array.from({ length: 40 }, (_, i) => `<use href="#wax" x="${i * 104}"/>`).join('');
+// Footer: a quiet row of nested arches, like coiled basket weaving, in soft plum.
+const arches = [20, 14.5, 9].map((r) => `<path d="M${22 - r} 22A${r} ${r} 0 0 1 ${22 + r} 22" fill="none" stroke="#8E6A90" stroke-width="1.400"/>`).join('');
+$('#cloth').innerHTML = `<defs><g id="wax">${arches}<circle cx="22" cy="19" r="2.200" fill="${C.petal}" opacity=".7"/></g></defs>` + Array.from({ length: 90 }, (_, i) => `<use href="#wax" x="${i * 44}"/>`).join('');
 
 // Mark the current section in the menu.
 const links = $$('.links a');
