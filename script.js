@@ -113,7 +113,7 @@ $('#flower').innerHTML = ring(8, (i) => `<ellipse cx="200" cy="172" rx="11" ry="
 // Footer: African textile patterns carried along flowing bands. One wave is 720 wide and repeats.
 const W = 720, H = 120, night = '#1A0A1B', berry = '#4B1D47';
 const curve = (x) => 11 * Math.sin((x * 2 * Math.PI) / W);
-const along = (y) => Array.from({ length: 41 }, (_, i) => `${i ? 'L' : 'M'}${i * 18} ${(y + curve(i * 18)).toFixed(2)}`).join('');
+const along = (y) => [-1, ...Array.from({ length: 41 }, (_, i) => i * 18), W + 1].map((x, i) => `${i ? 'L' : 'M'}${x} ${(y + curve(x)).toFixed(2)}`).join('');
 const band = (y, w, color) => `<path d="${along(y)}" fill="none" stroke="${color}" stroke-width="${w}"/>`;
 // Repeats a motif n times along a band, turned to follow the curve.
 const motif = (y, n, draw) => Array.from({ length: n }, (_, i) => {
